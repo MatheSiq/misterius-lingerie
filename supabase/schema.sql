@@ -150,7 +150,18 @@ CREATE TABLE IF NOT EXISTS public.orders (
 
 CREATE INDEX IF NOT EXISTS idx_orders_user_id ON public.orders(user_id);
 
--- 6. ATIVAR ROW LEVEL SECURITY (RLS) EM TODAS AS TABELAS
+-- 6. PERMISSÕES DE SCHEMA/TABELA (GRANTS) + ROW LEVEL SECURITY (RLS)
+-- Necessário conceder privilégios base aos papéis anon e authenticated;
+-- o controle fino de acesso continua 100% protegido pelas políticas de RLS abaixo.
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+
+GRANT SELECT ON public.products TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.products TO authenticated;
+
+GRANT SELECT, UPDATE ON public.profiles TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.store_settings TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.orders TO authenticated;
+
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.store_settings ENABLE ROW LEVEL SECURITY;
